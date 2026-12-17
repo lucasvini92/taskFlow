@@ -1,0 +1,28 @@
+services:
+  laravel-api:
+    build:
+      context: ./laravel-api
+    container_name: taskflow-laravel
+    working_dir: /app
+    volumes:
+      - ./laravel-api:/app
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: local
+    command: php artisan serve --host=0.0.0.0 --port=8000
+
+  hyperf-service:
+    image: hyperf/hyperf:8.4-alpine-v3.22-swoole
+    container_name: taskflow-hyperf
+    working_dir: /opt/www
+    volumes:
+      - ./hyperf-service:/opt/www
+    ports:
+      - "9501:9501"
+    environment:
+      SCAN_CACHEABLE: "false"
+      LARAVEL_API_URL: http://laravel-api:8000
+    depends_on:
+      - laravel-api
+    command: php bin/hyperf.php start

@@ -1,0 +1,24 @@
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example
+
+# Dependências e runtime locais
+**/vendor/
+**/node_modules/
+**/runtime/
+**/.phpunit.result.cache
+**/storage/logs/*
+**/storage/framework/cache/*
+**/storage/framework/sessions/*
+**/storage/framework/views/*
+!**/storage/logs/.gitignore
+!**/storage/framework/cache/.gitignore
+!**/storage/framework/sessions/.gitignore
+!**/storage/framework/views/.gitignore
+
+# Banco SQLite local (schema vem das migrations)
+laravel-api/database/*.sqlite
+laravel-api/database/*.sqlite-journal
