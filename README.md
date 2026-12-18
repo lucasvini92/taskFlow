@@ -235,7 +235,7 @@ taskFlow/
 │   ├── app/Service/
 │   └── config/
 ├── labs/oop/                    # laboratório OOP (estudo; não é runtime)
-├── docker-compose.yml           # sobe Laravel + Hyperf
+├── docker-compose.yml           # MySQL + Laravel + Hyperf
 ├── plano.md
 └── README.md
 ```
@@ -479,15 +479,25 @@ Opcional: abra `laravel-api/database/database.sqlite` no DB Browser e veja `user
 
 ### 4. Subir o Hyperf
 
-**Opção A — Docker Compose (raiz do monorepo)**  
-Com o Docker Desktop aberto, na pasta `taskFlow` (pode parar o `artisan serve` local se a porta 8000 estiver ocupada):
+**Opção A — Docker Compose completo (recomendado em outra máquina)**  
+Sobe **MySQL + Laravel + Hyperf**. Na outra máquina só precisa do Docker Desktop — PHP/Composer/MySQL locais não são necessários.
 
 ```powershell
 cd C:\Users\Lucas\Documents\Estudos\taskFlow
 docker compose up --build
 ```
 
-Isso sobe `laravel-api` na porta 8000 e `hyperf-service` na 9501. O Hyperf chama o Laravel pela rede interna (`http://laravel-api:8000`).
+Serviços:
+
+| Serviço | Porta | Papel |
+|---|---|---|
+| `mysql` | `3306` | Banco MySQL 8.4 (volume `taskflow_mysql_data`) |
+| `laravel-api` | `8000` | API; no start roda `composer install` (se faltar) + `migrate` |
+| `hyperf-service` | `9501` | Relatório; chama `http://laravel-api:8000` |
+
+Credenciais do MySQL no Compose: usuário/senha/banco `taskflow` (root: `root`). O Laravel no container usa `DB_CONNECTION=mysql` e `DB_HOST=mysql` (não usa o SQLite local).
+
+Para desenvolvimento só no Windows sem Compose, continue com SQLite + `php artisan serve` como antes.
 
 **Opção B — Hyperf avulso** (Laravel já rodando no host com `--host=0.0.0.0`):
 
